@@ -51,8 +51,22 @@ of `main` and the pull requests queued ahead of it, and merges it when the
 checks pass there too. You don't have to update your branch with `main`
 first.
 
-Dependabot's minor and patch updates are approved and queued automatically
-once their checks pass; major updates wait for a maintainer.
+Two checks run on every pull request and again in the merge queue:
+
+- **Test templates** starts each Template in an empty folder and checks what it
+  creates. It runs `test/<template>.sh`, so a new Template needs such a script.
+  You can run it yourself where Docker and the Dev Container CLI are installed.
+- **Check versions** fails if a Template changed but its `version` did not, or if
+  that version is already published. It also fails if the two plugin manifests
+  differ.
+
+After the merge, the new version is published to
+`ghcr.io/cbs-consulting/container-templates`. Only `main` of this repository is
+published, never a fork or another branch.
+
+Dependabot opens pull requests for new versions of the actions and Dev Container
+Features. A maintainer reviews and queues them like any other pull request. If
+one changes a Template, bump the Template's `version` in it first.
 
 ## Commit messages
 
