@@ -8,11 +8,13 @@ set -euo pipefail
 
 generator='yo @cbs-consulting/btp'
 template=$(cd "$(dirname "$0")/../src/btp-generator" && pwd)
-project=$(mktemp -d)
+workdir=$(mktemp -d)
+# `cds init` rejects folder names with a dot, which mktemp creates.
+project=$workdir/template-test
 
 cleanup() {
   docker ps -aq --filter "label=devcontainer.local_folder=$project" | xargs -r docker rm -f >/dev/null
-  rm -rf "$project" || true
+  rm -rf "$workdir" || true
 }
 trap cleanup EXIT
 
@@ -21,6 +23,7 @@ fail() {
   exit 1
 }
 
+mkdir "$project"
 cp -R "$template/.devcontainer" "$project/"
 
 files=$(grep -rlF "$generator" "$project/.devcontainer") || fail "The Template does not run '$generator'."
