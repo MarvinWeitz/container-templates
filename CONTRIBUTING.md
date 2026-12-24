@@ -33,7 +33,9 @@ you start so we can agree on the approach.
    `.devcontainer/` folder there and start the container:
 
    ```sh
-   test_dir=$(mktemp -d)
+   # A subfolder, because `cds init` rejects the dot in names that mktemp creates.
+   test_dir="$(mktemp -d)/template-test"
+   mkdir "$test_dir"
    cp -r src/<template>/.devcontainer "$test_dir/"
    devcontainer up --workspace-folder "$test_dir"
    ```
