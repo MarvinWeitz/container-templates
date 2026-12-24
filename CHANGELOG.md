@@ -7,6 +7,20 @@ Templates and the plugin each have their own
 
 ## Unreleased
 
+### Changed
+
+- `btp-generator` 1.1.0: the generator starts again after a cancel until the
+  project is set up, runs with `--force` in an empty folder, and works without
+  a terminal. Pinned to Node.js 24, `yo@8` and `@cbs-consulting/generator-btp@1`.
+- Plugin 0.1.1: the skill describes the `--answers` way and the causes of a
+  failed first start, and no longer promises UI5 projects.
+- Pull requests now test each Template and check its version. Publishing runs
+  only from `main` in `cbs-consulting/container-templates`.
+
+### Removed
+
+- Dependabot auto-merge.
+
 ## 2026-11-19
 
 ### Added
