@@ -27,13 +27,15 @@ you start so we can agree on the approach.
    for the format.
 4. Bump the `version` in the Template's `devcontainer-template.json`, following
    [Semantic Versioning](https://semver.org/).
-5. Test the Template in a temporary folder. Copy its `.devcontainer/` folder
-   there and start the container:
+5. Test the Template in a new temporary folder each time. The Dev Container
+   CLI reuses the container of a folder it has started before, so a second run
+   in the same folder does not test your change. Copy the Template's
+   `.devcontainer/` folder there and start the container:
 
    ```sh
-   mkdir -p /tmp/template-test
-   cp -r src/<template>/.devcontainer /tmp/template-test/
-   devcontainer up --workspace-folder /tmp/template-test
+   test_dir=$(mktemp -d)
+   cp -r src/<template>/.devcontainer "$test_dir/"
+   devcontainer up --workspace-folder "$test_dir"
    ```
 
    If the Template has options, replace their `${templateOption:...}`
@@ -43,6 +45,12 @@ you start so we can agree on the approach.
    behaves. Update the agent skill in
    [`skills/container-templates/SKILL.md`](skills/container-templates/SKILL.md)
    too, so coding agents know about the new Template or behaviour.
+
+   The skill ships as a plugin with two manifests, `plugin.json` and
+   `.claude-plugin/plugin.json`. If you change the skill or a manifest, bump
+   the `version` in both, and keep them identical apart from `$schema`.
+   Add a line about a change that users notice under "Unreleased" in
+   [CHANGELOG.md](CHANGELOG.md).
 7. Open a pull request against `main` and fill in the template.
 
 Pull requests are merged through a merge queue. Once the checks pass and the
